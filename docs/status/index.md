@@ -1008,7 +1008,7 @@ social:
         </button>
         <div class="nn-panel-body" :class="{ collapsed: !panels.resources }">
           <div class="nn-sidebar-links">
-            <a href="/features/15_remote_execution/" target="_blank"
+            <a href="/ndif/" target="_blank"
                class="nn-sidebar-link"
                title="How do I use NDIF?" aria-label="How do I use NDIF?">
               <i class="fa-regular fa-circle-question" aria-hidden="true"></i>

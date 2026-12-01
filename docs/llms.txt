@@ -84,7 +84,7 @@ nnsight uses deferred execution with thread-based synchronization. Code inside `
 - [Early Stopping](https://nnsight.net/features/12_early_stopping/): Stop computation early for efficiency
 - [Skip Execution](https://nnsight.net/features/13_skip/): Skip parts of model execution
 - [Scan](https://nnsight.net/features/14_scan/): Infer shapes without full execution
-- [Remote Execution](https://nnsight.net/features/15_remote_execution/): Run on NDIF's remote infrastructure
+- [Remote Execution](https://nnsight.net/features/15_remote_execution/): A tour of remote execution on NDIF (the NDIF section below is the reference)
 - [vLLM Support](https://nnsight.net/features/16_vllm_support/): High-performance inference with vLLM
 
 ## API Documentation
@@ -151,17 +151,37 @@ nnsight on the vLLM inference engine. Snippets were run against Qwen/Qwen3-8B on
 
 ## NDIF (Remote Execution)
 
-NDIF is the backend service that lets you run nnsight interventions on large models without a local GPU. Your code is packaged, sent to NDIF's servers, executed, and only .save()'d results are returned.
+NDIF is the public service that runs nnsight blocks on large models it keeps loaded on GPUs. Add `remote=True` to a trace or a session: the block is sent to NDIF, run on the real model, and only saved values come back. Snippets were run against api.ndif.us on Qwen/Qwen3-8B:
 
-- Get an account: https://login.ndif.us
-- Status page: https://nnsight.net/status/
-- Check model availability: `nnsight.status()` or `nnsight.is_model_running("model-name", task=None, trust_remote_code=None)`
-- A deployment is one checkpoint under one pipeline task and one `trust_remote_code` value (both are in the model key): the same repo id can be live several times, each listed separately; pass `task=` / `trust_remote_code=` to `is_model_running` to check one
-- Compare environments: `from nnsight import ndif; ndif.compare()`
-- Register custom code: `ndif.register(mymodule)` — serializes by value, not reference
-- No Python version matching required — serialization supports Python 3.9+
-- One hour time limit per request
-- Whitelisted packages: builtins, math, typing, collections, time, torch, numpy, einops, sympy, nnterp
+- [Overview](https://nnsight.net/ndif/): a first remote trace, what differs from a local trace
+- [How NDIF works](https://nnsight.net/ndif/how-it-works/): what happens to a request, step by step
+- [Get set up](https://nnsight.net/ndif/setup/): install, API key (`nnsight login`, `NDIF_API_KEY`), settings
+- [Models](https://nnsight.net/ndif/models/): `nnsight.status()`, HOT/WARM/COLD, a model that is not loaded, what names a model (repo, revision, task, trust_remote_code)
+- [Writing a block](https://nnsight.net/ndif/blocks/): what comes back, what is sent, device and dtype of local tensors, helpers, print, generation, gradients, attention weights
+- [Sessions](https://nnsight.net/ndif/sessions/): several traces, loops and imports in one job; `nnsight.save([])` to collect results
+- [Running jobs](https://nnsight.net/ndif/jobs/): the status line, `blocking=False`, fetching by job id, `AsyncRemoteBackend`
+- [Code on the server](https://nnsight.net/ndif/server/): installed packages, files from the Hugging Face Hub, what needs trusted access
+- [Debugging](https://nnsight.net/ndif/debugging/): RemoteError, `verbose=True`, `remote="local"`, `nnsight.compare()`, `tracer.backend.meta`
+- [Limits and errors](https://nnsight.net/ndif/limits/): the limits on a job, each error message and what to do
+- [Dataset in a session](https://nnsight.net/ndif/patterns/dataset/): `load_dataset` inside the session
+- [Weights from the Hub](https://nnsight.net/ndif/patterns/hub-weights/): `hf_hub_download` a lens, SAE or probe inside the session
+- [Sweep and summarize](https://nnsight.net/ndif/patterns/sweep/): reduce on the server, save the summary
+- [Train in one session](https://nnsight.net/ndif/patterns/training/): parameters, optimizer and loop on the server
+- [Many jobs at once](https://nnsight.net/ndif/patterns/many-jobs/): non-blocking and asyncio fan-out
+- [Adapter from the Hub](https://nnsight.net/ndif/patterns/adapter/): `peft=`, adapter on and off
+- [Long run with progress](https://nnsight.net/ndif/patterns/long-run/): print progress, job cost, chunks
+- [Anti-patterns](https://nnsight.net/ndif/anti-patterns/): common mistakes and their fixes
+- [FAQ](https://nnsight.net/ndif/faq/) and [Self-hosting](https://nnsight.net/ndif/self-hosting/)
+
+Rules that hold for every remote block:
+
+- Build the model without `dispatch=True`; get an account at https://login.ndif.us; the status page is https://nnsight.net/status/
+- Only values marked with `.save()` or `nnsight.save(...)` come back, on the CPU, under the variable name they were assigned to
+- Put `remote=True` on `model.session(...)`, not on the traces inside it
+- A tensor made locally arrives on the CPU: move it with `.to(hidden.device, hidden.dtype)` where it is used
+- Load datasets and large weights inside the session, so they download on the server
+- A model is named by repo id, revision, task and `trust_remote_code`; check one with `nnsight.is_model_running("repo", task=None, trust_remote_code=None)`
+- A block can import the packages NDIF has installed; `print(nnsight.compare())` lists them
 
 ## Quick Reference
 

@@ -245,6 +245,28 @@ nav:
     - vLLM: features/16_vllm_support.ipynb
     - Tensor Parallelism: features/17_tensor_parallel.ipynb
     - Quantization: features/18_quantization.ipynb
+  - NDIF:
+    - ndif/index.md
+    - How NDIF works: ndif/how-it-works.md
+    - Get set up: ndif/setup.md
+    - Models: ndif/models.md
+    - Writing a block: ndif/blocks.md
+    - Sessions: ndif/sessions.md
+    - Running jobs: ndif/jobs.md
+    - Code on the server: ndif/server.md
+    - Debugging: ndif/debugging.md
+    - Limits and errors: ndif/limits.md
+    - Patterns:
+      - Dataset in a session: ndif/patterns/dataset.md
+      - Weights from the Hub: ndif/patterns/hub-weights.md
+      - Sweep and summarize: ndif/patterns/sweep.md
+      - Train in one session: ndif/patterns/training.md
+      - Many jobs at once: ndif/patterns/many-jobs.md
+      - Adapter from the Hub: ndif/patterns/adapter.md
+      - Long run with progress: ndif/patterns/long-run.md
+    - Anti-patterns: ndif/anti-patterns.md
+    - FAQ: ndif/faq.md
+    - Self-hosting: ndif/self-hosting.md
   - vLLM:
     - vllm/index.md
     - Choosing a setup: vllm/setup.md

@@ -48,6 +48,7 @@ The trick that lets us work with this huge model is on line 3. We set the flag
 `remote=True` to indicate that we want to actually run the network on the remote
 service. By default the remote service will be NDIF. If we want to just run a
 smaller model locally on our machine, we could leave it as `remote=False`.
+The [NDIF section](../ndif/index.md) covers remote execution in full.
 
 Notice that on line 3 we do not call the model as a function. We enter a `with`
 context instead, and that is what opens the black box: inside the block, every

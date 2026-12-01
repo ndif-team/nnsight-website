@@ -282,7 +282,7 @@ print(model.tokenizer.decode(ablated))           # ','
 ```
 
 Add `remote=True` to run the same code on a model too big for your machine, hosted by
-[NDIF](https://ndif.us/).
+[NDIF](https://ndif.us/). The [NDIF section](ndif/index.md) covers remote execution.
 
 </div>
 
