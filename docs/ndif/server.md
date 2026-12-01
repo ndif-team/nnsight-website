@@ -1,7 +1,7 @@
 # Code on the server
 
-Your block is Python that runs on NDIF's machines. This page covers what it can import, what it
-can download, and what needs trusted access.
+Your block is Python that runs on NDIF's machines. This page covers what it can import, how to
+send a library of your own, what it can download, and what needs trusted access.
 
 ## Packages
 
@@ -39,8 +39,48 @@ with model.trace("The Eiffel Tower is in the city of", remote=True):
 # ModuleNotFoundError: No module named 'sklearn'
 ```
 
-Your own code is different: nnsight sends it with the block
-([Writing a block](blocks.md#helper-functions-and-classes)).
+## Your own library
+
+nnsight sends your own code with the block when it can tell the code is yours.
+
+| Where the code is | Sent with the block |
+| --- | --- |
+| Defined in your script or notebook | Yes |
+| In a `.py` file beside your script | Yes |
+| In a library you installed with `pip install`, including `pip install -e` | No |
+
+An installed library is expected to be on the server. When it is not, the job fails:
+
+```python
+from nnsight import TransformersModel
+
+model = TransformersModel("Qwen/Qwen3-8B")
+
+import my_lib                     # your library, installed on your machine only
+
+with model.trace("The Eiffel Tower is in the city of", remote=True):
+    token = my_lib.last_token(model.lm_head.output).save()
+# RemoteError: Your request payload could not be read (ModuleNotFoundError: No module named 'my_lib'). ...
+```
+
+`nnsight.register` tells nnsight to send a library's code. Call it once, before the trace.
+
+```python
+import nnsight
+
+nnsight.register(my_lib)          # or nnsight.register("my_lib")
+
+with model.trace("The Eiffel Tower is in the city of", remote=True):
+    token = my_lib.last_token(model.lm_head.output).save()
+
+print(model.tokenizer.decode(token))
+#  Paris
+```
+
+- nnsight sends the functions and classes the block uses from the library, not the whole
+  library.
+- The library stays registered for the rest of the Python process.
+- Packages the library imports have to be installed on the server.
 
 ## Files from the Hugging Face Hub
 

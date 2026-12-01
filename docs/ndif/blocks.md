@@ -76,16 +76,8 @@ print(model.tokenizer.decode(token))
 #  Paris
 ```
 
-Code in your own `.py` files is sent too, when the files are part of your project and not an
-installed package. For a module nnsight does not pick up, register it before the trace:
-
-<!-- norun -->
-```python
-import nnsight
-import my_utils
-
-nnsight.register(my_utils)        # send this module's code with each request
-```
+Code in a `.py` file beside your script is sent the same way. A library you installed with pip
+is not: [register it](server.md#your-own-library).
 
 Two rules for code you send:
 

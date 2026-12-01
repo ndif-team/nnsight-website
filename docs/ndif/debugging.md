@@ -94,7 +94,8 @@ The dry run finds problems with sending the block:
 | The block uses a value that cannot be sent, such as a lock or an open file | `TypeError: cannot pickle ...` |
 
 It does not find a package that is installed on your machine and missing on NDIF. Check
-those with `compare()`.
+those with `compare()`. If the missing package is your own library,
+[register it](server.md#your-own-library).
 
 ## Compare package versions
 

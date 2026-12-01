@@ -55,7 +55,7 @@ While the job runs, one status line shows where it is: `QUEUED`, `RUNNING`, `COM
 | [Writing a block](blocks.md) | What comes back, what is sent, helpers, `print`, generation, gradients |
 | [Sessions](sessions.md) | Several traces, loops and imports in one job |
 | [Running jobs](jobs.md) | The status line, and waiting, polling or awaiting a job |
-| [Code on the server](server.md) | Installed packages, files from the Hub, what needs trusted access |
+| [Code on the server](server.md) | Installed packages, sending a library of your own, files from the Hub, what needs trusted access |
 | [Debugging](debugging.md) | Reading an error, request sizes, a dry run on your machine, what a job cost |
 | [Limits and errors](limits.md) | The limits on a job, and what each error message means |
 | [Patterns](patterns/dataset.md) | Data and weights loaded on the server, sweeps, training, many jobs, adapters, long runs |

@@ -159,7 +159,7 @@ NDIF is the public service that runs nnsight blocks on large models it keeps loa
 - [Writing a block](https://nnsight.net/ndif/blocks/): what comes back, what is sent, device and dtype of local tensors, helpers, print, generation, gradients, attention weights
 - [Sessions](https://nnsight.net/ndif/sessions/): several traces, loops and imports in one job; `nnsight.save([])` to collect results
 - [Running jobs](https://nnsight.net/ndif/jobs/): the status line, `blocking=False`, fetching by job id, `AsyncRemoteBackend`
-- [Code on the server](https://nnsight.net/ndif/server/): installed packages, files from the Hugging Face Hub, what needs trusted access
+- [Code on the server](https://nnsight.net/ndif/server/): installed packages, `nnsight.register` for a library of your own, files from the Hugging Face Hub, what needs trusted access
 - [Debugging](https://nnsight.net/ndif/debugging/): RemoteError, `verbose=True`, `remote="local"`, `nnsight.compare()`, `tracer.backend.meta`
 - [Limits and errors](https://nnsight.net/ndif/limits/): the limits on a job, each error message and what to do
 - [Dataset in a session](https://nnsight.net/ndif/patterns/dataset/): `load_dataset` inside the session
@@ -181,6 +181,7 @@ Rules that hold for every remote block:
 - Load datasets and large weights inside the session, so they download on the server
 - A model is named by repo id, revision, task and `trust_remote_code`; check one with `nnsight.is_model_running("repo", task=None, trust_remote_code=None)`
 - A block can import the packages NDIF has installed; `print(nnsight.compare())` lists them
+- Code in your script, notebook or a `.py` file beside it is sent with the block. A library you installed with pip (including `pip install -e`) is not: call `nnsight.register(my_lib)` before the trace
 
 ## Quick Reference
 

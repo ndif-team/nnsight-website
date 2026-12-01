@@ -62,7 +62,7 @@ These arrive at once, as `RemoteError: Failed to send request: ...`.
 
 | Message | Meaning | What to do |
 | --- | --- | --- |
-| `Your request payload could not be read (ModuleNotFoundError: ...)` | The block uses something from a module the server does not have. | Check [packages](server.md#packages), or [send your module](blocks.md#helper-functions-and-classes). |
+| `Your request payload could not be read (ModuleNotFoundError: ...)` | The block uses something from a module the server does not have. | Check [packages](server.md#packages). If the module is your own library, [register it](server.md#your-own-library). |
 | A traceback that ends in `ModuleNotFoundError` | An `import` in the block names a package the server does not have. | Check [packages](server.md#packages). |
 | `Your request payload could not be read (FileNotFoundError: ...)` | The block uses an object that points at a file on your machine, such as a `datasets.Dataset`. | [Load it inside the session](patterns/dataset.md). |
 | `Your request payload could not be read (...)` with another error | The server could not unpack the block. | Compare versions with [`compare()`](debugging.md#compare-package-versions) and upgrade nnsight. |
