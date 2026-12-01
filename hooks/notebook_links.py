@@ -1,4 +1,4 @@
-"""Rewrite in-notebook `.ipynb` cross-links to their published URLs.
+"""Rewrite in-notebook `.ipynb` and `.md` cross-links to their published URLs.
 
 Notebooks are rendered by mkdocs-jupyter, which does not resolve markdown links
 the way mkdocs resolves them in `.md` pages. A link written relative to the
@@ -28,8 +28,8 @@ from mkdocs.utils import get_relative_url
 
 log = get_plugin_logger(__name__)
 
-# href="<path>.ipynb" and href="<path>.ipynb#anchor"
-_LINK = re.compile(r'(href=")([^"#]+?\.ipynb)((?:#[^"]*)?")')
+# href="<path>.ipynb" and href="<path>.ipynb#anchor", and the same for a `.md` page
+_LINK = re.compile(r'(href=")([^"#]+?\.(?:ipynb|md))((?:#[^"]*)?")')
 
 # src_uri -> published url, populated once per build
 _URLS: dict[str, str] = {}
