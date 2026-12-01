@@ -325,4 +325,4 @@ Our NDIF team is addressing this by developing a robust open-source ecosystem to
 
 NNsight 0.6 is available now: `pip install nnsight --upgrade`
 
-Docs: [nnsight.net](https://nnsight.net) · GitHub: [github.com/ndif-team/nnsight](https://github.com/ndif-team/nnsight) · Forum: [discuss.ndif.us](https://discuss.ndif.us) · Discord: [discord.gg/6uFJmCSwW7](https://discord.gg/6uFJmCSwW7)
+Docs: [nnsight.net](https://nnsight.net) · GitHub: [github.com/ndif-team/nnsight](https://github.com/ndif-team/nnsight) · Discord: [discord.gg/6uFJmCSwW7](https://discord.gg/6uFJmCSwW7)
