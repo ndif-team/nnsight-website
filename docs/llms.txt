@@ -6,7 +6,6 @@
 - GitHub: https://github.com/ndif-team/nnsight
 - PyPI: https://pypi.org/project/nnsight/
 - Discord: https://discord.gg/6uFJmCSwW7
-- Forum: https://discuss.ndif.us/
 - Paper: https://arxiv.org/abs/2407.14561
 
 ## Agent Setup

@@ -360,8 +360,6 @@ extra:
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/ndif-team/nnsight
-    - icon: fontawesome/brands/discourse
-      link: https://discuss.ndif.us/
     - icon: fontawesome/brands/discord
       link: https://forms.gle/1Y6myaXYzSh3oHf56
     - icon: fontawesome/brands/python

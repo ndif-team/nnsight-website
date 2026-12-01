@@ -105,6 +105,5 @@ See the [Getting Started](../getting-started/index.md) and [Features](../feature
 
 Join our community to stay connected:
 
-- :material-forum: **[Forum](https://discuss.ndif.us/)** — Updates, feature requests, bug reports, and opportunities to help
 - :fontawesome-brands-github: **[GitHub](https://github.com/ndif-team/nnsight)** — Report issues and star our project
 - :fontawesome-brands-discord: **[Discord](https://discord.gg/6uFJmCSwW7)** — Real-time discussions and community support

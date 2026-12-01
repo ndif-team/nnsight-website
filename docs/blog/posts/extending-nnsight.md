@@ -484,4 +484,4 @@ The extension surface maps onto the layers of what NNsight actually does:
 
 Pick the layer that matches the level of customization you actually need. Most problems you'll run into are eproperty or Envoy problems — lean into those before reaching for a custom tracer. The tests for the features used in the first two recipes live at [`tests/test_envoys.py`](https://github.com/ndif-team/nnsight/blob/main/tests/test_envoys.py) and [`tests/test_transform.py`](https://github.com/ndif-team/nnsight/blob/main/tests/test_transform.py) and are runnable out of the box if you want to start by tweaking them. For the deeper layers, the production implementations inside `src/nnsight/modeling/` — `LanguageModel`, `DiffusionModel`, `VLLM` — are the best reference.
 
-If you build something interesting on top of these, drop a link in the [NDIF forum](https://discuss.ndif.us/).
+If you build something interesting on top of these, drop a link in the [NDIF Discord](https://discord.gg/6uFJmCSwW7).
