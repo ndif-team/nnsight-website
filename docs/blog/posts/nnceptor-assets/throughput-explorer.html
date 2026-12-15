@@ -1,0 +1,186 @@
+<div class="nnc-chart" id="nnc-chart">
+<style>
+.nnc-chart {
+  --bg: #faf8f4;
+  --card: #ffffff;
+  --border: #292524;
+  --border-sub: #c7c3b8;
+  --ink: #18181b;
+  --ink2: #44403c;
+  --muted: #6b7280;
+  --track: #e7e2d8;
+  --blue: #1f5aa6;
+  --teal: #0e9aa7;
+  --orange: #c96f00;
+  --blue-soft: #bed0ea;
+  background: var(--bg);
+  border: 1.25px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  margin: 1.4em 0;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+}
+[data-md-color-scheme="slate"] .nnc-chart {
+  --bg: #1b1d22;
+  --card: #23262e;
+  --border: #525866;
+  --border-sub: #383d4a;
+  --ink: #f1f0ec;
+  --ink2: #c9c8c2;
+  --muted: #9499a6;
+  --track: #14161b;
+  --blue: #5c91d4;
+  --teal: #3fb5bf;
+  --orange: #d98c36;
+  --blue-soft: #273b59;
+}
+.nnc-ch-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.nnc-ch-title { font-size: 14px; font-weight: 700; }
+.nnc-ch-tabs { display: flex; gap: 6px; }
+.nnc-ch-tab {
+  border: 1px solid var(--border-sub);
+  background: var(--card);
+  color: var(--ink2);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nnc-ch-tab.active {
+  background: var(--blue-soft);
+  border-color: var(--border);
+  color: var(--ink);
+}
+.nnc-ch-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.nnc-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+.nnc-ch-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 120px;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+}
+@media (max-width: 620px) {
+  .nnc-ch-row { grid-template-columns: 1fr; gap: 4px; }
+}
+.nnc-ch-bars { display: flex; flex-direction: column; gap: 4px; }
+.nnc-ch-track {
+  height: 9px;
+  background: var(--track);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.nnc-ch-fill { height: 100%; border-radius: 5px; transition: width 0.22s ease; }
+.nnc-ch-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  text-align: right;
+  line-height: 1.45;
+}
+.nnc-ch-foot {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+</style>
+
+<div class="nnc-ch-top">
+  <div class="nnc-ch-title">Throughput vs. Unmodified Compiled vLLM (100%)</div>
+  <div class="nnc-ch-tabs">
+    <button type="button" class="nnc-ch-tab active" data-m="70b">Llama-3.1-70B (4xH100)</button>
+    <button type="button" class="nnc-ch-tab" data-m="405b">Llama-3.1-405B-FP8 (8xH100)</button>
+  </div>
+</div>
+
+<div class="nnc-ch-legend">
+  <span><span class="nnc-dot" style="background:var(--blue)"></span>NNceptor (taps)</span>
+  <span><span class="nnc-dot" style="background:var(--teal)"></span>NNceptor (dynamic eager)</span>
+  <span><span class="nnc-dot" style="background:var(--orange)"></span>vLLM-Lens (dynamic wrapper)</span>
+</div>
+
+<div id="nnc-ch-body"></div>
+<div class="nnc-ch-foot" id="nnc-ch-foot"></div>
+
+<script>
+(function() {
+  var DATA = {
+    "70b": {
+      foot: "Paper benchmark snapshot: Llama-3.1-70B (TP=4, B=256 on H100). On 4-layer harvesting, 14.4k tok/s finishes 10M tokens in ~11.6 min.",
+      rows: [
+        { name: "Decode Steering (1L)",   taps: 98, dyn: 37, vl: 11, txt: "98%  (3.5k tok/s)" },
+        { name: "Dataset .export() (4L)", taps: 96, dyn: 78, vl: 17, txt: "96%  (14.4k tok/s)" },
+        { name: "All-Layer Logit Lens",   taps: 94, dyn: 59, vl: 69, txt: "94%  (14.0k tok/s)" },
+        { name: "Cond. Monitor + Steer",  taps: 94, dyn: 34, vl: 11, txt: "94%  (3.4k tok/s)" }
+      ]
+    },
+    "405b": {
+      foot: "Paper benchmark snapshot: Llama-3.1-405B-FP8 (TP=8, B=64 on 8xH100). See the paper for full batch-size sweeps and ablations.",
+      rows: [
+        { name: "Decode Steering (1L)",   taps: 94, dyn: 25, vl: 13, txt: "94%  (1.1k tok/s)" },
+        { name: "Dataset .export() (4L)", taps: 91, dyn: 61, vl: 13, txt: "91%  (6.4k tok/s)" },
+        { name: "All-Layer Logit Lens",   taps: 85, dyn: 63, vl: 67, txt: "85%  (6.0k tok/s)" },
+        { name: "Cond. Monitor + Steer",  taps: 87, dyn: 24, vl: 13, txt: "87%  (1.0k tok/s)" }
+      ]
+    }
+  };
+
+  function initChart() {
+    var root = document.getElementById("nnc-chart");
+    if (!root || root.dataset.bound === "1") return;
+    root.dataset.bound = "1";
+    var body = document.getElementById("nnc-ch-body");
+    var foot = document.getElementById("nnc-ch-foot");
+    var tabs = root.querySelectorAll(".nnc-ch-tab");
+
+    function render(m) {
+      var d = DATA[m];
+      body.innerHTML = d.rows.map(function(r) {
+        return '<div class="nnc-ch-row">' +
+          '<div style="font-weight:600">' + r.name + '</div>' +
+          '<div class="nnc-ch-bars">' +
+            '<div class="nnc-ch-track"><div class="nnc-ch-fill" style="width:' + r.taps + '%;background:var(--blue)"></div></div>' +
+            '<div class="nnc-ch-track"><div class="nnc-ch-fill" style="width:' + r.dyn + '%;background:var(--teal)"></div></div>' +
+            '<div class="nnc-ch-track"><div class="nnc-ch-fill" style="width:' + r.vl + '%;background:var(--orange)"></div></div>' +
+          '</div>' +
+          '<div class="nnc-ch-val"><strong>' + r.txt + '</strong><br><span style="color:var(--muted)">dyn ' + r.dyn + '% · lens ' + r.vl + '%</span></div>' +
+        '</div>';
+      }).join("");
+      foot.textContent = d.foot;
+      tabs.forEach(function(t) { t.classList.toggle("active", t.dataset.m === m); });
+    }
+
+    tabs.forEach(function(t) { t.addEventListener("click", function() { render(t.dataset.m); }); });
+    render("70b");
+  }
+
+  if (typeof document$ !== "undefined") document$.subscribe(initChart);
+  else if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initChart);
+  else initChart();
+})();
+</script>
+</div>
