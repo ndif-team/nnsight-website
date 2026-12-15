@@ -101,7 +101,7 @@ Under Pipeline Parallelism, each stage writes its own layers locally instead of 
 Falling back to eager attention at long context consumes gigabytes of memory and can even change `bfloat16` reduction order enough to flip MoE routing decisions. `module.kernel` leaves vLLM's fused kernels untouched and reconstructs only the exact slice you ask for in `float32`:
 
 ```python
-# Paged FlashAttention & DeepSeek MLA:
+# FlashAttention-3 & DeepSeek MLA:
 probs = model.model.layers[22].self_attn.attn.kernel.probs(heads=4, query=-1, key=slice(-16, None)).save()
 
 # Gated DeltaNet (Qwen3.5 / Kimi Linear) & Mamba-2 (Nemotron-3):
@@ -143,7 +143,7 @@ Beyond single-turn probes, putting programmable white-box access on top of unmod
 Tested on unmodified **vLLM 0.33.0**:
 
 ```bash
-pip install git+https://github.com/ndif-team/nnsight.git@nnceptor
+pip install "nnsight[vllm] @ git+https://github.com/ndif-team/nnsight.git@nnceptor"
 ```
 
 Open [nnceptor_monitor_demo.ipynb](https://github.com/ndif-team/nnsight/blob/nnceptor/examples/nnceptor_monitor_demo.ipynb) to run the live monitor and steering workflow on your own GPU, read the [NNceptor paper](https://arxiv.org/abs/2612.21589), [NNbench paper](https://arxiv.org/abs/2612.00974), and [nnsight on vLLM docs](../../vllm/index.md), and share feedback on [Discord](https://discord.gg/6uFJmCSwW7). Deeper technical write-ups on kernel inspection, batching, and multi-GPU execution will follow separately.
